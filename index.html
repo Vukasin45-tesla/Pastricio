@@ -189,6 +189,77 @@
         <img src="https://images.unsplash.com/photo-1529927066849-6b2d0a5327f4?q=80&w=800&auto=format&fit=crop" alt="galerija 7" />
         <img src="https://images.unsplash.com/photo-1447078806655-40579c2520d6?q=80&w=800&auto=format&fit=crop" alt="galerija 8" />
       </div>
+
+      <div class="gallery-slider" id="gallerySlider" aria-label="Galerija slajder">
+        <div class="gallery-slider__viewport">
+          <div class="gallery-slider__track" id="galleryTrack">
+            <article class="gallery-slide is-active">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="galerija 1" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Pastricio enterijer</span>
+                <span class="gallery-slide__count">01/08</span>
+              </div>
+            </article>
+            <article class="gallery-slide">
+              <img src="Images/local2.png" alt="galerija 2" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Bašta i ambijent</span>
+                <span class="gallery-slide__count">02/08</span>
+              </div>
+            </article>
+            <article class="gallery-slide">
+              <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" alt="galerija 3" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Večernja atmosfera</span>
+                <span class="gallery-slide__count">03/08</span>
+              </div>
+            </article>
+            <article class="gallery-slide">
+              <img src="Images/pasta.jpg" alt="galerija 4" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Specijalitet kuće</span>
+                <span class="gallery-slide__count">04/08</span>
+              </div>
+            </article>
+            <article class="gallery-slide">
+              <img src="Images/local3.png" alt="galerija 5" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Topli detalji</span>
+                <span class="gallery-slide__count">05/08</span>
+              </div>
+            </article>
+            <article class="gallery-slide">
+              <img src="Images/local4.png" alt="galerija 6" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Salon Pastricio</span>
+                <span class="gallery-slide__count">06/08</span>
+              </div>
+            </article>
+            <article class="gallery-slide">
+              <img src="https://images.unsplash.com/photo-1529927066849-6b2d0a5327f4?q=80&w=1200&auto=format&fit=crop" alt="galerija 7" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Kafa trenutak</span>
+                <span class="gallery-slide__count">07/08</span>
+              </div>
+            </article>
+            <article class="gallery-slide">
+              <img src="https://images.unsplash.com/photo-1447078806655-40579c2520d6?q=80&w=1200&auto=format&fit=crop" alt="galerija 8" />
+              <div class="gallery-slide__meta">
+                <span class="gallery-slide__title">Desert scena</span>
+                <span class="gallery-slide__count">08/08</span>
+              </div>
+            </article>
+          </div>
+
+          <button class="gallery-slider__nav gallery-slider__nav--prev" id="galleryPrev" aria-label="Prethodna slika">‹</button>
+          <button class="gallery-slider__nav gallery-slider__nav--next" id="galleryNext" aria-label="Sledeća slika">›</button>
+        </div>
+
+        <div class="gallery-slider__progress">
+          <span class="gallery-slider__progress-bar" id="galleryProgress"></span>
+        </div>
+        <div class="gallery-slider__dots" id="galleryDots" aria-label="Navigacija kroz slike"></div>
+      </div>
     </div>
   </section>
 
@@ -406,6 +477,57 @@ if (footer) {
   }, { threshold: 0.15 });
 
   footerObs.observe(footer);
+}
+
+// Mobile gallery slider
+const galleryTrack = document.getElementById('galleryTrack');
+const gallerySlides = galleryTrack ? Array.from(galleryTrack.children) : [];
+const galleryDotsWrap = document.getElementById('galleryDots');
+const galleryPrev = document.getElementById('galleryPrev');
+const galleryNext = document.getElementById('galleryNext');
+const galleryProgress = document.getElementById('galleryProgress');
+let galleryIndex = 0;
+
+if (galleryTrack && gallerySlides.length && galleryDotsWrap && galleryPrev && galleryNext && galleryProgress) {
+  gallerySlides.forEach((_, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'gallery-slider__dot';
+    dot.setAttribute('aria-label', `Prikaži sliku ${index + 1}`);
+    dot.addEventListener('click', () => setGallerySlide(index));
+    galleryDotsWrap.appendChild(dot);
+  });
+
+  const galleryDots = Array.from(galleryDotsWrap.children);
+
+  function setGallerySlide(newIndex) {
+    galleryIndex = (newIndex + gallerySlides.length) % gallerySlides.length;
+    galleryTrack.style.transform = `translateX(-${galleryIndex * 100}%)`;
+    gallerySlides.forEach((slide, idx) => {
+      slide.classList.toggle('is-active', idx === galleryIndex);
+    });
+    galleryDots.forEach((dot, idx) => {
+      dot.classList.toggle('is-active', idx === galleryIndex);
+    });
+    galleryProgress.style.width = `${((galleryIndex + 1) / gallerySlides.length) * 100}%`;
+  }
+
+  galleryPrev.addEventListener('click', () => setGallerySlide(galleryIndex - 1));
+  galleryNext.addEventListener('click', () => setGallerySlide(galleryIndex + 1));
+
+  let touchStartX = 0;
+  galleryTrack.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  galleryTrack.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].clientX;
+    const delta = touchEndX - touchStartX;
+    if (Math.abs(delta) > 40) {
+      setGallerySlide(delta > 0 ? galleryIndex - 1 : galleryIndex + 1);
+    }
+  }, { passive: true });
+
+  setGallerySlide(0);
 }
 
   </script>

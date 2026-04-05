@@ -49,9 +49,9 @@
   <section id="pocetna" class="hero">
     <div class="hero-bg"></div>
     <div class="container hero-inner">
-      <h1>Vaše omiljeno mesto u srcu grada</h1>
-      <p>Ušuškana bašta, pažljivo osmišljen meni i atmosfera zbog koje ćete se vraćati.</p>
-      <div class="row gap">
+      <h1 class="hero-title">Vaše omiljeno mesto u srcu grada</h1>
+      <p class="hero-subtitle">Ušuškana bašta, pažljivo osmišljen meni i atmosfera zbog koje ćete se vraćati.</p>
+      <div class="row gap hero-actions">
         <a href="#rezervacije" class="btn btn-outline">Rezerviši sto</a>
       </div>
     </div>
@@ -105,6 +105,9 @@
             <li><div><strong>Palačinke Maison</strong><span>Karamel, lešnik, krem</span></div><span>590 RSD</span></li>
           </ul>
         </div>
+      </div>
+      <div class="meni-cta-wrap">
+        <a href="meni.html" class="meni-cta-btn" aria-label="Otvori ceo meni">Vidi ceo meni</a>
       </div>
      
     </div>
@@ -332,6 +335,10 @@
   </div>
 </footer>
 
+<div class="toast" id="reservationToast" role="status" aria-live="polite" aria-atomic="true">
+  Hvala Vam što ste rezervisali sto, uskoro ćemo Vas kontaktirati.
+</div>
+
 
   <script>
     
@@ -358,8 +365,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const rezForm = document.getElementById('rezForm');
 rezForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(rezForm).entries());
-  alert('Hvala! Vaš upit je poslat.\n\n' + JSON.stringify(data, null, 2));
+  const toast = document.getElementById('reservationToast');
+  toast.classList.add('is-visible');
+  clearTimeout(window.reservationToastTimeout);
+  window.reservationToastTimeout = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 3800);
   rezForm.reset();
 });
 

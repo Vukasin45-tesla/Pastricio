@@ -1,0 +1,155 @@
+/* ====== Tema i baza ====== */
+:root{
+  --bg: #0e1117;
+  --bg-alt: #101421;
+  --surface: #151a22;
+  --surface-soft: #121826;
+  --text: #e7e9ef;
+  --muted: #a3acc2;
+  --brand: #66e0b8;
+  --brand-2: #87a9ff;
+  --line: #22293a;
+  --accent: #ffd166;
+
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(0,0,0,.25);
+
+  --container: 1100px;
+  --space-1:.5rem; --space-2:.75rem; --space-3:1rem;
+  --space-4:1.5rem; --space-5:2rem; --space-6:3rem;
+
+  --h1: clamp(1.8rem, 1rem + 3vw, 3rem);
+  --h2: clamp(1.4rem, .9rem + 2vw, 2rem);
+  --h3: clamp(1.05rem, .8rem + .8vw, 1.3rem);
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f7f8fb; --bg-alt:#eef1f7;
+    --surface:#ffffff; --surface-soft:#ffffff;
+    --text:#0f1320; --muted:#5b657a;
+    --brand:#0fbf93; --brand-2:#3a78ff;
+    --line:#e5e9f2; --shadow:0 6px 24px rgba(16,24,40,.08);
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font: 16px/1.6 var(--font);
+  color:var(--text);
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(102,224,184,.08), transparent 40%),
+    radial-gradient(900px 500px at 110% 0%, rgba(135,169,255,.08), transparent 40%),
+    var(--bg);
+}
+
+/* ====== Layout ====== */
+.container{max-width:var(--container); margin-inline:auto; padding:0 var(--space-3)}
+.section{padding:var(--space-6) 0}
+.section--alt{background: linear-gradient(180deg, var(--bg-alt), transparent 60%)}
+.section-head{display:flex; gap:1rem; align-items:end; justify-content:space-between; margin-bottom:var(--space-4)}
+.section-title{font-size:var(--h2); margin:0; position:relative; padding-left:1rem}
+.section-title::before{
+  content:""; position:absolute; left:0; top:.2rem; bottom:.2rem; width:4px;
+  border-radius:4px; background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+.section-note{color:var(--muted); margin:0}
+
+/* ====== Header / Footer ====== */
+.site-header{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom:1px solid var(--line)}
+.site-title{font-size:var(--h1); margin:.75rem 0}
+.category-tabs{display:flex; gap:.5rem; padding-bottom:.75rem}
+.tab{
+  display:inline-block; padding:.4rem .8rem; border:1px solid var(--line);
+  border-radius:999px; text-decoration:none; color:inherit; font-weight:600;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 70%, transparent), transparent);
+}
+.tab:hover{border-color: color-mix(in srgb, var(--brand-2) 40%, var(--line))}
+.tab.is-active{outline:2px solid color-mix(in srgb, var(--brand) 50%, transparent)}
+
+.site-footer{border-top:1px solid var(--line); padding:1.25rem 0; color:var(--muted)}
+
+/* ====== Cards & Grids ====== */
+.menu-grid{
+  display:grid; gap:var(--space-5);
+  grid-template-columns: repeat(3, 1fr);
+}
+.menu-grid.menu-grid--2{grid-template-columns: repeat(2, 1fr)}
+@media (max-width: 980px){ .menu-grid{ grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 680px){ .menu-grid, .menu-grid.menu-grid--2{ grid-template-columns: 1fr } }
+
+.menu-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:var(--space-4);
+  box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.menu-card--soft{
+  background:
+    radial-gradient(600px 250px at 10% -10%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 60%),
+    radial-gradient(500px 250px at 110% 10%, color-mix(in srgb, var(--brand-2) 14%, transparent), transparent 60%),
+    var(--surface-soft);
+}
+.menu-card:hover{ transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand-2) 40%, var(--line)); box-shadow:0 10px 28px rgba(0,0,0,.28) }
+.menu-card::after{
+  content:""; position:absolute; inset:auto 0 0 0; height:3px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2), var(--accent)); opacity:.7;
+}
+.menu-card__title{font-size:var(--h3); margin:0 0 var(--space-3)}
+
+/* ====== Food list (name + desc + price) ====== */
+.menu-list{list-style:none; margin:0; padding:0; display:grid; gap:.25rem}
+.menu-item{
+  display:grid; grid-template-columns: 1fr auto; align-items:start; gap:var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom:1px dashed color-mix(in srgb, var(--line) 70%, transparent);
+}
+.menu-item:last-child{border-bottom:none}
+.menu-item__name{margin:0 0 .25rem; font-weight:700; letter-spacing:.2px}
+.menu-item__desc{margin:0; color:var(--muted); font-size:.95rem}
+.menu-item__price{
+  font-variant-numeric: tabular-nums; font-family:var(--mono); white-space:nowrap;
+  padding:.25rem .5rem; border-radius:10px;
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: color-mix(in srgb, var(--text) 92%, var(--brand));
+  align-self:center;
+}
+.menu-item:hover .menu-item__name{ text-decoration: underline; text-decoration-thickness:2px; text-underline-offset:3px }
+
+/* ====== Simple price list (drinks) ====== */
+.price-list{list-style:none; margin:0; padding:0; display:grid}
+.price-item{
+  display:grid; grid-template-columns: 1fr auto; gap:var(--space-3);
+  padding:.7rem 0; border-bottom:1px solid var(--line);
+}
+.price-item:last-child{border-bottom:none}
+.price-item .price{ font-variant-numeric: tabular-nums; font-family:var(--mono); color:var(--muted) }
+.price-item:hover span:first-child{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px }
+
+/* ====== Bullets (wines) ====== */
+.bullet-list{list-style:none; margin:0; padding:0; display:grid; gap:.6rem}
+.bullet-list li{ position:relative; padding-left:1.2rem }
+.bullet-list li::before{
+  content:""; position:absolute; left:0; top:.55rem; width:.5rem; height:.5rem; border-radius:999px;
+  background: radial-gradient(circle at 30% 30%, var(--brand), var(--brand-2));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+/* ====== Accessibility ====== */
+:focus-visible{ outline:3px solid color-mix(in srgb, var(--brand-2) 60%, transparent); outline-offset:2px }
+
+/* ====== Print ====== */
+@media print{
+  body{ background:#fff; color:#111 }
+  .site-header,.site-footer{ display:none }
+  .section{ padding:1rem 0 }
+  .menu-card{ background:#fff; border:1px solid #ddd; box-shadow:none }
+}

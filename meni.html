@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pastricio — Meni</title>
+
+  <!-- isti font i css kao na početnoj -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+
+  <style>
+    
+    body.menu-page {
+      background: radial-gradient(circle at top, rgba(2,48,32,0.12), transparent 55%), var(--soft2);
+    }
+
+    .belo-vino-title{
+      position: relative;
+      left: -40px;
+      font-size: 20px;
+    }
+    .crveno-vino-title{
+      position: relative;
+      font-size: 20px;
+      top: 10px;
+      left: -40px;
+    }
+
+    .logo-wrap{
+      position: relative;
+      left: -140px;
+    }
+
+    .menu-page-main {
+      padding: 4rem 0;
+    }
+    .topbar{
+      position: fixed;
+      top: -50px;
+    }
+    .menu-sheet {
+      background: #ffffff;
+      border-radius: 1.75rem;
+      border: 1px solid rgba(2, 48, 32, 0.35);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.18);
+      padding: 2.5rem 2.75rem;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .menu-header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 3vw + 1rem, 3.2rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #023020;
+    }
+
+    .menu-header .subtitle {
+      margin: 0;
+      color: var(--gray-strong);
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .menu-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem 3rem;
+    }
+
+    .menu-block h2 {
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 0 1rem;
+      color: #023020;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 1rem;
+      row-gap: 0.15rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .menu-item-title {
+      font-weight: 600;
+    }
+
+    .menu-item-desc {
+      grid-column: 1 / -1;
+      font-size: 0.9rem;
+      color: var(--gray-strong);
+    }
+
+    .menu-item-price {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .menu-note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--gray-strong);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .menu-sheet {
+        padding: 1.75rem 1.5rem;
+        border-radius: 1.25rem;
+      }
+    }
+    .menu-page{
+      position: relative;
+      top: 110px;
+      height: 100%;
+    }
+
+  </style>
+</head>
+<body class="menu-page">
+
+  <!-- NAV BAR – isti kao na index, ali vodi na index.html -->
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a href="index.html#pocetna" class="logo-wrap">
+        <img src="Images/logo.png" alt="Pastricio — Vaš Bistro" class="logo">
+      </a>
+
+      <nav class="nav-desktop">
+        <a href="index.html#pocetna" class="nav-link">Početna</a>
+        <a href="index.html#o-nama" class="nav-link">O nama</a>
+        <a href="meni.html" class="nav-link">Meni</a>
+        <a href="index.html#galerija" class="nav-link">Galerija</a>
+        <a href="index.html#rezervacije" class="nav-link nav-cta">Rezerviši</a>
+        <a href="index.html#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Meni" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="navMobile">
+      <a href="index.html#pocetna">Početna</a>
+      <a href="index.html#o-nama">O nama</a>
+      <a href="meni.html">Meni</a>
+      <a href="index.html#pica">Karta pića</a>
+      <a href="index.html#vina">Karta vina</a>
+      <a href="index.html#galerija">Galerija</a>
+      <a href="index.html#rezervacije" class="nav-mobile-cta">Rezerviši sto</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="menu-page-main">
+    <div class="container">
+      <div class="menu-sheet">
+
+        <!-- Naslov menija -->
+        <div class="menu-header">
+          <h1>Pastricio Meni</h1>
+          <p class="subtitle">Doručak • Ručak • Večera • Desert &amp; Piće</p>
+        </div>
+
+        <!-- Kolone sa jelima -->
+        <div class="menu-columns">
+
+          <!-- DORUČAK -->
+          <section class="menu-block">
+            <h2>Doručak</h2>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-title">Omlet sa začinskim biljem</div>
+                <div class="menu-item-price">690 RSD</div>
+                <div class="menu-item-desc">3 jaja, mladi luk, peršun, miks salata, domaći hleb.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Francuski tost</div>
+                <div class="menu-item-price">720 RSD</div>
+                <div class="menu-item-desc">Brioche, vanila, bobičasto voće, javorov sirup.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Pastricio doručak</div>
+                <div class="menu-item-price">890 RSD</div>
+                <div class="menu-item-desc">Jaja po želji, domaća kobasica, pečurke, grilovano povrće.</div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- GLAVNA JELA -->
+          <section class="menu-block">
+            <h2>Glavna jela</h2>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-title">Pasta al Limone</div>
+                <div class="menu-item-price">1.190 RSD</div>
+                <div class="menu-item-desc">Tagliatelle, limun, puter, parmezan – lagano, kremasto i osvežavajuće.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Grilovani losos</div>
+                <div class="menu-item-price">1.890 RSD</div>
+                <div class="menu-item-desc">Pire od celera, sos od putera i limuna, sezonska salata.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Bistro burger</div>
+                <div class="menu-item-price">1.390 RSD</div>
+                <div class="menu-item-desc">Juneće meso 180 g, cheddar, aioli, karamelizovani luk, pomfrit.</div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- PASTE & RIŽOTA -->
+          <section class="menu-block">
+            <h2>Paste &amp; Rižota</h2>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-title">Rižoto sa pečurkama</div>
+                <div class="menu-item-price">1.350 RSD</div>
+                <div class="menu-item-desc">Kremasti arborio pirinač, šumske pečurke, parmezan, timijan.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Pasta Arrabbiata</div>
+                <div class="menu-item-price">1.150 RSD</div>
+                <div class="menu-item-desc">Domaća paradajz salsa, čili, masline, grana padano.</div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- SALATE & LAKA JELA -->
+          <section class="menu-block">
+            <h2>Salate &amp; Laka jela</h2>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-title">Pastricio Cezar</div>
+                <div class="menu-item-price">1.050 RSD</div>
+                <div class="menu-item-desc">Piletina sa roštilja, hrskava slanina, parmezan, domaći dresing.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Caprese</div>
+                <div class="menu-item-price">980 RSD</div>
+                <div class="menu-item-desc">Mozzarella, paradajz, pesto od bosiljka, maslinovo ulje.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Bruschette trio</div>
+                <div class="menu-item-price">790 RSD</div>
+                <div class="menu-item-desc">Tri različita tosta sa sezonskim namazima i prelivima.</div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- DEZERTI -->
+          <section class="menu-block">
+            <h2>Dezerti</h2>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-title">Čokoladni fondan</div>
+                <div class="menu-item-price">690 RSD</div>
+                <div class="menu-item-desc">Topli kolač od čokolade, sladoled od vanile, preliv od karamela.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Palačinke Maison</div>
+                <div class="menu-item-price">590 RSD</div>
+                <div class="menu-item-desc">Karamel, lešnik, krem, čokoladni sos.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Cheesecake</div>
+                <div class="menu-item-price">650 RSD</div>
+                <div class="menu-item-desc">Klasični cheesecake sa sosom od šumskog voća.</div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="menu-block">
+            <h2>Kafe</h2>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-title">Espresso</div>
+                <div class="menu-item-price">220 RSD</div>
+                <div class="menu-item-desc">Single ili double shot, izbor mleka.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Cappuccino </div>
+                <div class="menu-item-price">290 RSD</div>
+                <div class="menu-item-desc">Kremast, uravnotežen espresso sa svilenkastom mlečnom penom.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Flat white</div>
+                <div class="menu-item-price">360 RSD</div>
+                <div class="menu-item-desc">Intenzivan, ali savršeno nežan espresso sa baršunastom mlečnom teksturom koja naglašava prirodnu aromu kafe.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Macchiato</div>
+                <div class="menu-item-price">190 RSD</div>
+                <div class="menu-item-desc">Bogata, aromatična kafa sa samo kap mlečne pene koja nežno zaokruži ukus.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Nes Kafa</div>
+                <div class="menu-item-price">340 RSD</div>
+                <div class="menu-item-desc">Prijatno blaga i kremasta kafa koja se lako pije i uživa u svakom gutljaju topla ili hladna.</div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="menu-block">
+            <h2>Vode i ostala pica</h2>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-title">Voda Rosa</div>
+                <div class="menu-item-price">220 RSD</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Voda Rosa - Gazirana</div>
+                <div class="menu-item-price">220 RSD</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Coca Cola</div>
+                <div class="menu-item-price">300 RSD</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Coca Cola Zero</div>
+                <div class="menu-item-price">300 RSD</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Red Bull</div>
+                <div class="menu-item-price">370 RSD</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Fanta</div>
+                <div class="menu-item-price">320 RSD</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Romerquelle limunska trava</div>
+                <div class="menu-item-price">250 RSD</div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="menu-block">
+            <h2>Vina</h2>
+            <ul class="menu-list">
+              <ul class="belo-vino-title">Bela vina</ul>
+              <li class="menu-item">
+                <div class="menu-item-title">Chenin Blanc — kućno (boca)</div>
+                <div class="menu-item-price">4000 RSD</div>
+                <div class="menu-item-desc">Lagano, pitko i osvežavajuće vino, idealno za prvo čašu uz druženje i opuštenu atmosferu.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Sauvignon Blanc — kućno (boca)</div>
+                <div class="menu-item-price">4500 RSD</div>
+                <div class="menu-item-desc">Sveže, živahno belo vino sa citrusnim notama i blagim herbalnim karakterom, idealno uz lagana jela.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Rizling — selekcija (boca)</div>
+                <div class="menu-item-price">3500 RSD</div>
+                <div class="menu-item-desc">Pitko i osvežavajuće vino sa prijatnom voćnom aromom, savršeno za druženje i uživanje bez žurbe.</div>
+              </li>
+            </ul>
+          </section>
+
+
+          <section class="menu-block">
+            <ul class="crveno-vino-title">Crvena i Rose vina</ul>
+              <li class="menu-item">
+                <div class="menu-item-title">Pinot Noir — kućno (boca)</div>
+                <div class="menu-item-price">5000 RSD</div>
+                <div class="menu-item-desc">Suptilno, nežno i izbalansirano crveno vino sa notama crvenog voća, blagim začinskim tonovima i svilenkastim završetkom.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Cabernet Sauvignon — selekcija (boca)</div>
+                <div class="menu-item-price">5500-8500 RSD</div>
+                <div class="menu-item-desc">Intenzivno i puno vino sa dubokim ukusom i prijatnim završetkom, idealno uz jača jela i dobre razgovore.</div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-title">Rose Blend — kućno (boca)</div>
+                <div class="menu-item-price">6000 RSD</div>
+                <div class="menu-item-desc">Harmonično i elegantno vino sa suptilnim voćnim tonovima i svežinom koja ostavlja dug, nežan i prijatan završetak.</div>
+              </li>
+          </section>
+
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- mali JS za mobilni meni, isti kao na indexu -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    if (navToggle && navMobile) {
+      navToggle.addEventListener('click', () => {
+        navMobile.style.display = navMobile.style.display === 'block' ? 'none' : 'block';
+      });
+      navMobile.querySelectorAll('a').forEach(a =>
+        a.addEventListener('click', () => {
+          navMobile.style.display = 'none';
+        })
+      );
+    }
+  </script>
+</body>
+</html>

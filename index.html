@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaš Bistro — Početna</title>
+  <meta name="description" content="Ušuškana bašta, pažljivo osmišljen meni i atmosfera zbog koje ćete se vraćati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav-inner">
+
+ <a href="#pocetna" class="logo-wrap transparent-logo">
+  <picture>
+  <source srcset="Images/logo-pastricio.png" media="(max-width: 1023px)">
+  <img src="Images/logo.png" alt="Vaš Bistro" class="logo">
+  </picture>
+</a>
+
+    <nav class="nav-desktop">
+      <a href="#o-nama" class="nav-link">Radno Vreme</a>
+      <a href="#meni" class="nav-link">Meni</a>
+      <a href="#galerija" class="nav-link">Galerija</a>
+      <a href="#rezervacije" class="nav-link nav-cta">Rezerviši</a>
+      <a href="#kontakt" class="nav-link">O nama</a>
+    </nav>
+
+    <button class="nav-toggle" aria-label="Meni" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" id="navMobile">
+    <a href="#pocetna">Početna</a>
+    <a href="#o-nama">O nama</a>
+    <a href="#meni">Meni</a>
+    <a href="#pica">Karta pića</a>
+    <a href="#vina">Karta vina</a>
+    <a href="#galerija">Galerija</a>
+    <a href="#rezervacije" class="nav-mobile-cta">Rezerviši sto</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+  <section id="pocetna" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <h1>Vaše omiljeno mesto u srcu grada</h1>
+      <p>Ušuškana bašta, pažljivo osmišljen meni i atmosfera zbog koje ćete se vraćati.</p>
+      <div class="row gap">
+        <a href="#rezervacije" class="btn btn-outline">Rezerviši sto</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="o-nama" class="section">
+    <div class="container grid-2 gap-lg align-center">
+      <div class="stack gap-sm">
+        <h2 class="with-icon">O nama</h2>
+        <p>
+          Smešteni u jednoj od najlepših gradskih četvrti, naš bistro spaja bezvremenski šarm i savremeni
+          dizajn. U letnjim mesecima uživajte u bašti okruženoj zelenilom, a zimi u toplini elegantnog enterijera.
+        </p>
+        <p>
+          U kuhinji negujemo sezonalnost i kvalitet: od bogatog doručka, pasta i rižota, do specijaliteta od ribe i mesa,
+          kao i neodoljivih deserata. Uz pažljivo biranu vinsku kartu i koktele, idealno smo mesto za hedoniste.
+        </p>
+      </div>
+      <img class="rounded shadow" alt="O nama" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop" />
+    </div>
+  </section>
+
+  
+<section id="meni" class="section section-alt">
+  <div class="container">
+    <h2 class="with-icon">Meni</h2>
+      <p class="section-subtitle">
+        Selekcija jela inspirisana sezonom i savremenom gastronomijom. Svaki tanjir dizajniran da ispriča priču ukusa, mirisa i tekstura.
+      </p>
+      <div class="grid-3 gap-lg">
+        <div class="card">
+          <h3>Doručak</h3>
+          <ul class="menu">
+            <li><div><strong>Omlet sa začinskim biljem</strong><span>3 jaja, mladi luk, peršun, miks salata</span></div><span>690 RSD</span></li>
+            <li><div><strong>Francuski tost</strong><span>Brioche, vanila, bobičasto voće, sirup</span></div><span>720 RSD</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Glavna jela</h3>
+          <ul class="menu">
+            <li><div><strong>Pasta al Limone</strong><span>Tagliatelle, limun, puter, parmezan</span></div><span>1.190 RSD</span></li>
+            <li><div><strong>Grilovani losos</strong><span>Pire od celera, sos od putera i limuna</span></div><span>1.890 RSD</span></li>
+            <li><div><strong>Bistro burger</strong><span>Juneće meso 180g, cheddar, aioli, pomfrit</span></div><span>1.390 RSD</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dezerti</h3>
+          <ul class="menu">
+            <li><div><strong>Čokoladni fondan</strong><span>Topli kolač, sladoled od vanile</span></div><span>690 RSD</span></li>
+            <li><div><strong>Palačinke Maison</strong><span>Karamel, lešnik, krem</span></div><span>590 RSD</span></li>
+          </ul>
+        </div>
+      </div>
+     
+    </div>
+  </section>
+  
+  <section id="pica" class="section">
+    <div class="container">
+      <h2 class="with-icon">Karta pića</h2>
+        <p class="section-subtitle">
+        Signaturni kokteli, specialty kafa i pažljivo odabrana vina na čašu.
+        </p>
+      <div class="grid-3 gap-lg">
+        <div class="soft-card">
+          <h3>Kokteli</h3>
+          <ul class="drink-list">
+            <li><span>Negroni</span><span>690 RSD</span></li>
+            <li><span>Aperol Spritz</span><span>720 RSD</span></li>
+            <li><span>Mojito</span><span>620 RSD</span></li>
+            <li><span>Devils</span><span>800 RSD</span></li>
+            <li><span>Blue Lagoon</span><span>580 RSD</span></li>
+          </ul>
+        </div>
+        <div class="soft-card">
+          <h3>Kafa</h3>
+          <ul class="drink-list">
+            <li><span>Espresso</span><span>220 RSD</span></li>
+            <li><span>Cappuccino</span><span>290 RSD</span></li>
+            <li><span>Flat White</span><span>360 RSD</span></li>
+            <li><span>Macchiato</span><span>190 RSD</span></li>
+            <li><span>Nes caffe-(topli , hladni)</span><span>340 RSD</span></li>
+          </ul>
+        </div>
+        <div class="soft-card">
+          <h3>Vina (čaša)</h3>
+          <ul class="drink-list">
+            <li><span>Chardonnay</span><span>650 RSD</span></li>
+            <li><span>Prosecco</span><span>550 RSD</span></li>
+            <li><span>Malbec</span><span>750 RSD</span></li>
+            <li><span>Merlot</span><span>550 RSD</span></li>
+            <li><span>Rose</span><span>550 RSD</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vina" class="section section-alt">
+  <div id="wina-bg"></div>
+    <div class="container grid-2 gap-lg">
+      <div class="card">
+        <h3>Bela vina</h3>
+        <ul class="bullets">
+          <li>Chenin Blanc — kućno 4000 RSD - (boca)</li>
+          <li>Sauvignon Blanc — kućno 4500 RSD - (boca)</li>
+          <li>Rizling — selekcija 3500 RSD - (boca)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Crvena &amp; Rose</h3>
+        <ul class="bullets">
+          <li>Pinot Noir — kućno 5000 RSD - (boca)</li>
+          <li>Cabernet Sauvignon — selekcija 5500-8500 RSD - (boca)</li>
+          <li>Rose Blend — kućno 6000 RSD - (boca)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerija" class="section">
+    <div class="container">
+      <h2 class="with-icon gallery_title">Galerija</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt="galerija 1" />
+        <img src="Images/local2.png" alt="galerija 2" />
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800&auto=format&fit=crop" alt="galerija 3" />
+        <img src="Images/pasta.jpg" alt="galerija 4" />
+        <img src="Images/local3.png" alt="galerija 5"/>
+        <img src="Images/local4.png" alt="galerija 6" />
+        <img src="https://images.unsplash.com/photo-1529927066849-6b2d0a5327f4?q=80&w=800&auto=format&fit=crop" alt="galerija 7" />
+        <img src="https://images.unsplash.com/photo-1447078806655-40579c2520d6?q=80&w=800&auto=format&fit=crop" alt="galerija 8" />
+      </div>
+    </div>
+  </section>
+
+  <section id="utisci" class="section section-alt">
+    <h2 class="ue_title">Utisci</h2>
+    <div class="container grid-3 gap-lg">
+      <div class="card quote"><p>“Predivna bašta i prijatna atmosfera. Idealno mesto za letnje večeri i čašu dobrog vina.”</p><div class="author">— Danijela S.</div></div>
+      <div class="card quote"><p>“Odlična hrana i usluga. Uvek se rado vraćamo — posebno zbog doručka!”</p><div class="author">— Ljiljana J.</div></div>
+      <div class="card quote"><p>“Sjajno mesto. Hrana, piće, usluga, atmosfera — sve je baš kako treba.”</p><div class="author">— Boris S.</div></div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="section">
+  <div id="kontakt-bg"></div>  
+    <div class="container grid-2 gap-lg align-start">
+      <div class="stack gap-xs">
+        <h2 class="with-icon location_title">Gde se nalazimo</h2>
+        <div class="kv"><span>📍</span><span>Braničevska 13b, Beograd, Srbija (primer)</span></div>
+        <div class="kv"><span>☎️</span><span>+381 64 000 0000</span></div>
+        <div class="kv"><span>✉️</span><span>rezervacije@vasbistro.rs</span></div>
+        <div class="kv"><span>🕘</span><span>Radno vreme ispod</span></div>
+        <div class="row gap-xs"><a class="link" href="#" aria-label="Instagram">Instagram</a><a class="link" href="#" aria-label="Facebook">Facebook</a></div>
+      </div>
+      <iframe
+        title="Mapa"
+        class="map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.662914213116!2d20.472!3d44.798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z44K544OI44O844Kv44Oz!5e0!3m2!1sen!2srs!4v1680000000000">
+      </iframe>
+    </div>
+  </section>
+
+  <section id="radno-vreme" class="section section-alt">
+    <h2 class="reservation_title">Radno vreme</h2>
+    <div class="container grid-3 gap-sm">
+      <div class="hours"><span>Ponedeljak</span><strong>08:00–01:00h</strong></div>
+      <div class="hours"><span>Utorak</span><strong>08:00–01:00h</strong></div>
+      <div class="hours"><span>Sreda</span><strong>08:00–01:00h</strong></div>
+      <div class="hours"><span>Četvrtak</span><strong>08:00–01:00h</strong></div>
+      <div class="hours"><span>Petak</span><strong>08:00–04:00h</strong></div>
+      <div class="hours"><span>Subota</span><strong>08:00–04:00h</strong></div>
+    </div>
+  </section>
+ <div class="footer-transition" aria-hidden="true"></div>
+  <section id="rezervacije" class="section">
+    <div class="container">
+      <h2 class="with-icon">Rezervacije</h2>
+      <form id="rezForm" class="rez-form">
+        <input type="text" name="ime" placeholder="Ime i prezime" required />
+        <input type="tel" name="telefon" placeholder="Telefon" required />
+        <input type="email" name="email" placeholder="Email (opciono)" />
+        <input type="date" name="datum" required />
+        <input type="time" name="vreme" required />
+        <input type="number" name="osobe" min="1" max="20" placeholder="Broj osoba" required />
+        <textarea name="napomena" rows="4" placeholder="Napomena (alergije, posebni zahtevi)"></textarea>
+        <button type="submit" class="btn btn-dark wide">Pošalji upit za rezervaciju</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="footer-transition" aria-hidden="true"></div>
+
+<footer class="footer footer--modern" id="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <!-- ABOUT -->
+      <section class="footer-card footer-card--brand footer-reveal">
+        <a class="footer-brand" href="#pocetna" aria-label="Nazad na početnu">
+          <span class="footer-brand__name">Vaš Bistro</span>
+          <span class="footer-brand__badge">Bistro · Pasta · Vino</span>
+        </a>
+
+        <p class="footer-text">
+          Ušuškana bašta, pažljivo osmišljen meni i atmosfera zbog koje ćete se vraćati.
+        </p>
+
+        <a class="footer-cta" href="#rezervacije">
+          Rezerviši sto <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="footer-card footer-reveal" aria-labelledby="footer-contact">
+        <h3 class="footer-title" id="footer-contact">Kontakt</h3>
+
+        <ul class="footer-list">
+          <li class="footer-item">
+            <span class="footer-ico" aria-hidden="true">☎️</span>
+            <a class="footer-link" href="tel:+381640000000">+381 64 000 0000</a>
+          </li>
+
+          <li class="footer-item">
+            <span class="footer-ico" aria-hidden="true">✉️</span>
+            <a class="footer-link" href="mailto:info@vasbistro.rs">info@vasbistro.rs</a>
+          </li>
+
+          <li class="footer-item">
+            <span class="footer-ico" aria-hidden="true">📍</span>
+            <span class="footer-muted">Braničevska 13b, Beograd</span>
+          </li>
+
+          <li class="footer-item">
+            <span class="footer-ico" aria-hidden="true">🕘</span>
+            <a class="footer-link footer-link--muted" href="#radno-vreme">Pogledaj radno vreme</a>
+          </li>
+        </ul>
+
+        <div class="footer-social">
+          <a class="footer-chip" href="#" aria-label="Instagram">Instagram</a>
+          <a class="footer-chip" href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </section>
+
+      <!-- QUICK LINKS -->
+      <section class="footer-card footer-reveal" aria-labelledby="footer-links">
+        <h3 class="footer-title" id="footer-links">Brzi linkovi</h3>
+
+        <nav class="footer-nav footer-position" aria-label="Brzi linkovi u footeru">
+          <a class="footer-link" href="#o-nama">O nama</a>
+          <a class="footer-link" href="#meni">Meni</a>
+          <a class="footer-link" href="#pica">Karta pića</a>
+          <a class="footer-link" href="#vina">Karta vina</a>
+          <a class="footer-link" href="#galerija">Galerija</a>
+          <a class="footer-link" href="#kontakt">Radno Vreme</a>
+        </nav>
+      </section>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom footer-reveal">
+      <div class="footer-bottom__left">
+        <span class="footer-copy">© <span id="year"></span> Vaš Bistro</span>
+        <span class="footer-dot" aria-hidden="true">•</span>
+        <span class="footer-copy footer-copy--muted">Mesto za dobru kafu</span>
+      </div>
+
+      <a class="footer-top" href="#pocetna" aria-label="Nazad na vrh">Na vrh ↑</a>
+    </div>
+  </div>
+</footer>
+
+
+  <script>
+    
+const navToggle = document.getElementById('navToggle');
+const navMobile = document.getElementById('navMobile');
+
+if (navToggle && navMobile) {
+  navToggle.addEventListener('click', () => {
+    navMobile.classList.toggle('is-open');
+  });
+
+  navMobile.querySelectorAll('a').forEach((a, index) => {
+    a.style.setProperty('--item-delay', `${0.05 * index}s`);
+    a.addEventListener('click', () => {
+      navMobile.classList.remove('is-open');
+    });
+  });
+}
+
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Demo reservation form
+const rezForm = document.getElementById('rezForm');
+rezForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(rezForm).entries());
+  alert('Hvala! Vaš upit je poslat.\n\n' + JSON.stringify(data, null, 2));
+  rezForm.reset();
+});
+
+
+// Scroll animacija za sekciju MENI
+const meniSection = document.querySelector('#meni');
+
+if (meniSection) {
+  const meniObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          meniSection.classList.add('in-view');
+          observer.unobserve(entry.target); // animacija samo prvi put
+        }
+      });
+    },
+    {
+      threshold: 0.25 // bar 25% sekcije u viewportu
+    }
+  );
+
+  meniObserver.observe(meniSection);
+}
+
+// Footer reveal on scroll
+const footer = document.getElementById('site-footer');
+if (footer) {
+  const footerObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) footer.classList.add('is-inview');
+    });
+  }, { threshold: 0.15 });
+
+  footerObs.observe(footer);
+}
+
+  </script>
+</body>
+</html>

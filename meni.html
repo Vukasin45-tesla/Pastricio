@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./style.css" />
 
   <style>
     
@@ -29,17 +29,8 @@
       left: -40px;
     }
 
-    .logo-wrap{
-      position: relative;
-      left: -140px;
-    }
-
     .menu-page-main {
       padding: 4rem 0;
-    }
-    .topbar{
-      position: fixed;
-      top: -50px;
     }
     .menu-sheet {
       background: #ffffff;
@@ -134,6 +125,54 @@
       position: relative;
       top: 110px;
       height: 100%;
+    }
+
+    body.menu-page .topbar {
+      top: 0;
+    }
+
+    body.menu-page .nav-inner {
+      min-height: 70px;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+
+    body.menu-page .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      position: static;
+      left: auto;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    body.menu-page .logo {
+      width: clamp(110px, 16vw, 180px);
+      height: auto;
+      position: static;
+      left: auto;
+      top: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 1023px) {
+      body.menu-page .menu-page-main {
+        padding-top: 5.5rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body.menu-page .nav-inner {
+        min-height: 64px;
+      }
+
+      body.menu-page .logo {
+        width: 120px;
+      }
+
+      body.menu-page .menu-page-main {
+        padding-top: 5rem;
+      }
     }
 
   </style>
@@ -410,13 +449,14 @@
     const navMobile = document.getElementById('navMobile');
     if (navToggle && navMobile) {
       navToggle.addEventListener('click', () => {
-        navMobile.style.display = navMobile.style.display === 'block' ? 'none' : 'block';
+        navMobile.classList.toggle('is-open');
       });
-      navMobile.querySelectorAll('a').forEach(a =>
+      navMobile.querySelectorAll('a').forEach((a, index) => {
+        a.style.setProperty('--item-delay', `${0.05 * index}s`);
         a.addEventListener('click', () => {
-          navMobile.style.display = 'none';
-        })
-      );
+          navMobile.classList.remove('is-open');
+        });
+      });
     }
   </script>
 </body>

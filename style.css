@@ -2207,3 +2207,26 @@ nav a{
     top: auto;
   }
 }
+
+/* Responsive fixes */
+@media (max-width: 1023px) {
+  #meni .grid-3 > .card:nth-child(3),
+  #pica .grid-3 > .soft-card:nth-child(3),
+  #utisci .grid-3 > .card:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-card[aria-labelledby="footer-links"] .footer-title,
+  .footer-card[aria-labelledby="footer-links"] .footer-nav {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .footer-card[aria-labelledby="footer-links"] .footer-link {
+    width: fit-content;
+  }
+}
